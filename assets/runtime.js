@@ -353,7 +353,7 @@
 
       // Build the document as a single template string for clarity
       return `<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <title>Presenter View</title>
@@ -366,7 +366,7 @@
       radial-gradient(circle at 20% 30%, rgba(88,166,255,.04), transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(188,140,255,.04), transparent 50%);
     color: #e6edf3;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
   }
   /* Stage: positioned area where cards live */
   #stage { position: absolute; inset: 0; overflow: hidden; }
@@ -429,7 +429,7 @@
     overflow-y: auto;
     font-size: 18px; line-height: 1.75;
     color: #d0d7de;
-    font-family: "Noto Sans SC", -apple-system, sans-serif;
+    font-family: "Noto Sans KR", -apple-system, sans-serif;
   }
   .pcard-notes .pcard-body p { margin: 0 0 .7em 0; }
   .pcard-notes .pcard-body strong { color: #f0883e; }

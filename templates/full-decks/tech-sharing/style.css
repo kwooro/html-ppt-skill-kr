@@ -7,7 +7,7 @@
   --grad:linear-gradient(120deg,#7ee787 0%,#79c0ff 60%,#d2a8ff 100%);
   --radius:14px;--radius-lg:20px;
   --shadow:0 20px 60px rgba(0,0,0,.5);
-  font-family:'Inter','Noto Sans SC',sans-serif;
+  font-family:'Inter','Noto Sans KR',sans-serif;
 }
 .tpl-tech-sharing{background:#0d1117;color:var(--text-1)}
 .tpl-tech-sharing .slide{padding:72px 96px;background:#0d1117;color:var(--text-1)}

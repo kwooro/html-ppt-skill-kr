@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
 <div class="deck">
 
   <!-- 1. 표지 -->
-  <section class="슬라이드가 활성화되었습니다">
+  <section class="slide is-active">
     <div class="xp-blob b1"></div>
     <div class="xp-blob b2"></div>
     <div class="xp-blob b3"></div>
@@ -22,7 +22,7 @@
     <div class="xp-divider"></div>
     <p class="xp-sub">이것은 생산성 가이드가 아닙니다. 이것은 "AI를 사용하여 작업을 줄이는 방법" 목록입니다. 짜낸 4시간을 자신에게 돌려주세요. </p>
     <div class="xp-footer"><span>by 루이스 · 파스텔 에디션</span><span>표지</span></div>
-  </섹션>
+  </section>
 
   <!-- 2. 섹션 -->
   <section class="slide">
@@ -38,18 +38,18 @@
   </section>
 
   <!-- 3. 콘텐츠 2x2 파스텔 카드 -->
-  <섹션 클래스="슬라이드">
+  <section class="slide">
     <div class="xp-blob b1"></div>
     <div class="xp-topbar"><div class="xp-chip rose">4개의 작은 탈출</div><div class="xp-page">03 · 08</div></div>
     <h2 class="xp-h2"><br><em>AI에 완전히 넘겨줄 수 있는 네 가지</em></h2>
-    <div 클래스="xp-grid-2">
-      <div class="xp-card 복숭아"><div class="xp-num">01</div><h4>'받은' 이메일에 답장</h4><p>생각할 필요가 없습니다. AI가 목소리 톤을 자동화하여 일주일에 40분을 절약하세요. </p></div>
+    <div class="xp-grid-2">
+      <div class="xp-card peach"><div class="xp-num">01</div><h4>'받은' 이메일에 답장</h4><p>생각할 필요가 없습니다. AI가 목소리 톤을 자동화하여 일주일에 40분을 절약하세요. </p></div>
       <div class="xp-card mint"><div class="xp-num">02</div><h4>식당 예약, 티켓 변경, 경로 확인</h4><p>한 문장으로 아웃소싱하세요. 10개의 앱을 살펴보는 것이 아니라 마지막 옵션을 선택하는 것만 책임이 있습니다. </p></div>
       <div class="xp-card sky"><div class="xp-num">03</div><h4>회의 녹음을 작업 항목으로 전환</h4><p>녹화 → 요약 → 할 일을 클릭 한 번으로 완료할 수 있습니다. 확인하고 서명만 하면 됩니다. </p></div>
       <div class="xp-card lilac"><div class="xp-num">04</div><h4>지난주에 찍은 사진 300장을 정리하세요.</h4><p>이벤트별로 분류하고, 선택한 10장의 사진을 선택하고, 사진에 대한 설명을 작성하세요. 마침내 파일 정리가 자동화되었습니다. </p></div>
     </div>
     <div class="xp-footer"><span>콘텐츠 · 2x2</span><span>03 · 08</span></div>
-  </섹션>
+  </section>
 
   <!-- 4. 인용문 -->
   <section class="slide">
@@ -65,7 +65,7 @@
   </section>
 
   <!-- 5.코드/프롬프트 -->
-  <섹션 클래스="슬라이드">
+  <section class="slide">
     <div class="xp-blob b1"></div>
     <div class="xp-topbar"><div class="xp-chip">내 자동 응답 프롬프트</div><div class="xp-page">05 · 08</div></div>
     <h2 class="xp-h2"><em>수신된 이메일</em><br><span class="rose">프롬프트</span></h2> 자동화
@@ -82,7 +82,7 @@
 
 <span class="cm"># 일주일에 38분 절약, 테스트됨</span></pre>
     <div class="xp-footer"><span>콘텐츠 · 프롬프트</span><span>05 · 08</span></div>
-  </섹션>
+  </section>
 
   <!-- 6. 차트 — 타임 도넛 -->
   <section class="slide">
@@ -93,19 +93,19 @@
       <svg viewBox="0 0 260 260" style="width:300px;flex-shrink:0">
         <circle cx="130" cy="130" r="100" fill="none" stroke="#fef0e4" stroke-width="40"/>
         <!-- 이메일 12% -->
-        <circle cx="130" cy="130" r="100" fill="none" 스트로크="#f48b5c" 스트로크-폭="40" 스트로크-dasharray="75 628" 스트로크-대시오프셋="0" 변환="회전(-90 130 130)"/>
+        <circle cx="130" cy="130" r="100" fill="none" stroke="#f48b5c" stroke-width="40" stroke-dasharray="75 628" stroke-dashoffset="0" transform="rotate(-90 130 130)"/>
         <!-- 물류 18% -->
-        <circle cx="130" cy="130" r="100" fill="none" 스트로크="#2e9d70" 스트로크-폭="40" 스트로크-dasharray="113 628" 스트로크-dashoffset="-75" 변환="회전(-90 130 130)"/>
+        <circle cx="130" cy="130" r="100" fill="none" stroke="#2e9d70" stroke-width="40" stroke-dasharray="113 628" stroke-dashoffset="-75" transform="rotate(-90 130 130)"/>
         <!-- 회의 14% -->
-        <circle cx="130" cy="130" r="100" fill="none" 스트로크="#4e7ed6" 스트로크-폭="40" 스트로크-dasharray="88 628" 스트로크-dashoffset="-188" 변환="회전(-90 130 130)"/>
+        <circle cx="130" cy="130" r="100" fill="none" stroke="#4e7ed6" stroke-width="40" stroke-dasharray="88 628" stroke-dashoffset="-188" transform="rotate(-90 130 130)"/>
         <!-- 사진 6% -->
-        <circle cx="130" cy="130" r="100" fill="none" 스트로크="#7b5dc4" 스트로크-폭="40" 스트로크-dasharray="38 628" 스트로크-dashoffset="-276" 변환="회전(-90 130 130)"/>
+        <circle cx="130" cy="130" r="100" fill="none" stroke="#7b5dc4" stroke-width="40" stroke-dasharray="38 628" stroke-dashoffset="-276" transform="rotate(-90 130 130)"/>
         <text x="130" y="130" text-anchor="middle"font-family="Playfair Display"font-size="44"font-weight="900" fill="#2a2340">4시간</text>
         <text x="130" y="156" text-anchor="middle"font-family="Inter"font-size="12" fill="#9089a8">주당 저장됨</text>
       </svg>
-      <div 스타일="flex:1">
+      <div style="flex:1">
         <div class="xp-grid-2" style="grid-template-columns:1fr;gap:12px;margin-top:0">
-          <div class="xp-card 복숭아" 스타일="패딩:14px 20px;display:flex;align-items:center;gap:14px"><div style="width:14px;height:14px;border-radius:50%; background:var(--xp-peach-d)"></div><div><h4 style="margin:0;font-size:17px">48분 · 이메일</h4></div></div>
+          <div class="xp-card peach" style="padding:14px 20px;display:flex;align-items:center;gap:14px"><div style="width:14px;height:14px;border-radius:50%; background:var(--xp-peach-d)"></div><div><h4 style="margin:0;font-size:17px">48분 · 이메일</h4></div></div>
           <div class="xp-card mint" style="padding:14px 20px;display:flex;align-items:center;gap:14px"><div style="width:14px;height:14px;border-radius:50%; background:var(--xp-mint-d)"></div><div><h4 style="margin:0;font-size:17px">72분 · 주문/수정/확인</h4></div></div>
           <div class="xp-card sky" style="padding:14px 20px;display:flex;align-items:center;gap:14px"><div style="width:14px;height:14px;border-radius:50%; background:var(--xp-sky-d)"></div><div><h4 style="margin:0;font-size:17px">56분 · 회의 요약</h4></div></div>
           <div class="xp-card lilac" style="padding:14px 20px;display:flex;align-items:center;gap:14px"><div style="width:14px;height:14px;border-radius:50%; background:var(--xp-lilac-d)"></div><div><h4 style="margin:0;font-size:17px">24분 · 사진 정렬</h4></div></div>
@@ -113,7 +113,7 @@
       </div>
     </div>
     <div class="xp-footer"><span>차트 · 도넛</span><span>06 · 08</span></div>
-  </섹션>
+  </section>
 
   <!-- 7. CTA -->
   <section class="slide">

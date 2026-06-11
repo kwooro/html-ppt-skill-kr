@@ -1,96 +1,66 @@
 ---
 name: html-ppt
-설명: HTML PPT Studio — 템플릿을 기반으로 다양한 스타일, 레이아웃 및 애니메이션으로 전문적인 정적 HTML 프레젠테이션을 작성합니다. 사용자가 프리젠테이션, PPT, 슬라이드, 키노트, 데크, 슬라이드쇼, "파워포인트", "슬라이드 만들기", 공개 스타일 HTML 데크, 작은 문서 또는 세련되고 키보드 탐색과 함께 사용할 수 있어야 하는 모든 종류의 다중 슬라이드 피치/보고서/공유 문서를 요청할 때 사용합니다. 트리거에는 "프레젠테이션", "ppt", "슬라이드", "덱", "키노트", "공개", "슬라이드쇼", "슬라이드", "연설", "공유", "작은 이야기", "토크 슬라이드", "피치 덱", "기술 공유", "기술 프레젠테이션"과 같은 키워드가 포함됩니다.
+description: HTML PPT Studio — 한국어와 영어 프레젠테이션, PPT, slides, keynote, deck, 발표 원고, 발표자 모드, pitch deck, 기술 공유 자료, 보고서형 HTML deck을 템플릿 기반으로 작성할 때 사용합니다. 36개 테마, 15개 full-deck 템플릿, 31개 단일 페이지 레이아웃, 47개 애니메이션, 키보드 런타임과 발표자 모드를 제공합니다.
 ---
 
 # html-ppt — HTML PPT Studio
 
-Author professional HTML presentations as static files. One theme file = one
-look. One layout file = one page type. One animation class = one entry effect.
-All pages share a token-based design system in `assets/base.css`.
+정적 HTML 프레젠테이션을 템플릿 기반으로 작성합니다. 하나의 theme 파일은 하나의 시각 스타일이고, 하나의 layout 파일은 하나의 페이지 유형이며, 모든 페이지는 `assets/base.css`의 token 기반 디자인 시스템을 공유합니다.
 
 ## Install
 
 ```bash
-npx skills add https://github.com/lewislulu/html-ppt-skill
+npx skills add https://github.com/kwooro/html-ppt-skill-kr
 ```
 
-One command, no build. Pure static HTML/CSS/JS with only CDN webfonts.
+빌드 없이 순수 HTML/CSS/JS와 선택적 CDN webfont만 사용합니다.
 
 ## What the skill gives you
 
 - **36 themes** (`assets/themes/*.css`) — minimal-white, editorial-serif, soft-pastel, sharp-mono, arctic-cool, sunset-warm, catppuccin-latte/mocha, dracula, tokyo-night, nord, solarized-light, gruvbox-dark, rose-pine, neo-brutalism, glassmorphism, bauhaus, swiss-grid, terminal-green, xiaohongshu-white, rainbow-gradient, aurora, blueprint, memphis-pop, cyberpunk-neon, y2k-chrome, retro-tv, japanese-minimal, vaporwave, midcentury, corporate-clean, academic-paper, news-broadcast, pitch-deck-vc, magazine-bold, engineering-whiteprint
-- **15 full-deck templates** (`templates/full-decks/<name>/`) — complete multi-slide decks with scoped `.tpl-<name>` CSS. 실제 덱에서 추출한 8개(xhs-white-editor, graphify-dark-graph, Knowledge-arch-blueprint, hermes-cyber-terminal, obsidian-claude-gradient, Testing-safety-alert, xhs-pastel-card, dir-key-nav-minimal), 7개의 시나리오 비계(피치 덱, 제품 출시, 기술 공유, 주간 보고서, xhs-post 3:4, 코스 모듈, **발표자 모드-공개** — 스피커 모드만 해당)
+- **15 full-deck templates** (`templates/full-decks/<name>/`) — 실제 deck 스타일에서 추출한 템플릿과 pitch-deck, product-launch, tech-sharing, weekly-report, xhs-post, course-module, presenter-mode-reveal 같은 시나리오 템플릿
 - **31 layouts** (`templates/single-page/*.html`) with realistic demo data
 - **27 CSS animations** (`assets/animations/animations.css`) via `data-anim`
-- **20 canvas FX animations** (`assets/animations/fx/*.js`) via `data-fx` — particle-burst, confetti-cannon, firework, starfield, matrix-rain, knowledge-graph (force-directed), neural-net (pulses), constellation, orbit-ring, galaxy-swirl, word-cascade, letter-explode, chain-react, magnetic-field, data-stream, gradient-blob, sparkle-trail, shockwave, typewriter-multi, counter-explosion
-- **Keyboard runtime** (`assets/runtime.js`) — arrows, T (theme), A (anim), F/O, **S (presenter mode: magnetic-card popup with CURRENT / NEXT / SCRIPT / TIMER cards)**, N (notes drawer), R (reset timer in presenter)
-- **FX runtime** (`assets/animations/fx-runtime.js`) — auto-inits `[data-fx]` on slide enter, cleans up on leave
+- **20 canvas FX animations** (`assets/animations/fx/*.js`) via `data-fx`
+- **Keyboard runtime** (`assets/runtime.js`) — arrows, T(theme), A(anim), F/O, S(presenter mode), N(notes), R(reset timer)
+- **FX runtime** (`assets/animations/fx-runtime.js`) — `[data-fx]`를 slide 진입 시 자동 초기화하고 slide를 떠날 때 정리
 - **Showcase decks** for themes / layouts / animations / full-decks gallery
 - **Headless Chrome render script** for PNG export
 
 ## When to use
 
-Use when the user asks for any kind of slide-based output or wants to turn
-text/notes into a presentable deck. Prefer this over building from scratch.
+슬라이드 기반 산출물이 필요하거나 텍스트/메모를 발표 가능한 deck으로 바꿔야 할 때 사용합니다. 처음부터 직접 HTML을 만들기보다 기존 템플릿을 복사해 내용을 교체하는 방식을 우선합니다.
 
-### 🎤 발표자 모드(발표자 모드 + 축어)
+### 발표자 모드
 
-사용자가 **연설/공유/음성 메모/축어적/발표자 노트/발표자 보기/발표자 보기/텔레프롬프터** 중 하나를 언급하거나 "팀에게 xxx라고 말할 거예요", "기술 공유를 하고 싶습니다", "말이 유창하지 못할 것 같아 걱정됩니다", "말 그대로 PPT를 원합니다"와 같은 말을 하는 경우 — ** `presenter-mode-reveal` 전체 자료 템플릿** 및 각 슬라이드에 150~300단어를 그대로 작성합니다. `<aside class="notes">`.
+사용자가 발표, 강연, 기술 공유, 발표 원고, speaker notes, presenter view, 프롬프터를 언급하거나 “팀에 설명해야 한다”, “말이 막힐까 걱정된다”처럼 실제 발표 상황을 말하면 `presenter-mode-reveal` full-deck 템플릿을 우선 사용하세요. 각 slide의 `<aside class="notes">` 안에 150~300단어 정도의 발표 원고를 작성합니다.
 
-See [references/presenter-mode.md](references/presenter-mode.md) for the full authoring guide including the 3 rules of speaker script writing:
-1. **강의 노트가 아니라 알림입니다** — 굵은 핵심 단어 + 독립 문단으로의 전환 문장
-2. **페이지당 150~300단어** — 2~3분/페이지 케이던스
-3. **문자가 아닌 말로 사용** — "그러므로" → "그래서", "이 계획" → "이 계획"
+발표 원고 작성 규칙:
+1. **대본이 아니라 큐 신호** — 핵심어는 굵게, 전환 문장은 별도 단락으로 작성합니다.
+2. **슬라이드당 150~300단어** — 약 2~3분 분량을 기준으로 합니다.
+3. **문어체보다 구어체** — 실제 발표에서 말하듯 자연스럽게 씁니다.
 
-All full-deck templates support the S key presenter mode (it's built into `runtime.js`). **S opens a new popup window with 4 magnetic cards**:
-- 🔵 **CURRENT** — pixel-perfect iframe preview of the current slide
-- 🟣 **NEXT** — pixel-perfect iframe preview of the next slide
-- 🟠 **발표자 스크립트** — 큰 글꼴 축어 스크립트(스크롤 가능)
-- 🟢 **TIMER** — elapsed time + slide counter + prev/next/reset buttons
-
-Each card is **draggable by its header** and **resizable by the bottom-right corner handle**. Card positions/sizes persist to `localStorage` per deck. A "Reset layout" button restores the default arrangement.
-
-**Why the previews are pixel-perfect**: each preview is an `<iframe>` that loads the actual deck HTML with a `?preview=N` query param; `runtime.js` detects this and renders only slide N with no chrome. So the preview uses the **same CSS, theme, fonts, and viewport as the audience view** — colors and layout are guaranteed identical.
-
-**Smooth navigation**: on slide change, the presenter window sends `postMessage({type:'preview-goto', idx:N})` to each iframe. The iframe just toggles `.is-active` between slides — **no reload, no flicker**. The two windows also stay in sync via `BroadcastChannel`.
-
-Only `presenter-mode-reveal` 모든 슬라이드에 적절한 예를 그대로 포함하여 기능을 중심으로 처음부터 설계되었습니다.
-
-Keyboard in presenter window: `← →` navigate (syncs audience) · `R` reset timer · `Esc` close popup.
-Keyboard in audience window: `S` open presenter · `T` cycle theme · `← →` navigate (syncs presenter) · `F` fullscreen · `O` overview.
+모든 full-deck 템플릿은 `runtime.js`에 내장된 `S` 키 발표자 모드를 지원합니다. 발표자 창에는 현재 slide, 다음 slide, 발표 원고, 타이머 카드가 표시됩니다.
 
 ## Before you author anything — ALWAYS ask or recommend
 
-**Do not start writing slides until you understand three things.** Either ask
-the user directly, or — if they already handed you rich content — propose a
-tasteful default and confirm.
+슬라이드를 쓰기 전에 세 가지를 확인하세요.
 
-1. **Content & audience.** What's the deck about, how many slides, who's
-   보고 계시나요(엔지니어/임원/샤오홍슈 독자/학생/VC)?
-2. **Style / theme.** Which of the 36 themes fits? If unsure, recommend 2-3
-   candidates based on tone:
+1. **Content & audience.** 주제, slide 수, 청중(엔지니어/임원/학생/VC 등)을 확인합니다.
+2. **Style / theme.** 톤에 맞는 2~3개 테마를 추천합니다.
    - Business / investor pitch → `pitch-deck-vc`, `corporate-clean`, `swiss-grid`
-   - Tech sharing / engineering → `tokyo-night`, `dracula`, `catppuccin-mocha`,
-     `terminal-green`, `blueprint`
-   - 작은 빨간 책 그림 및 텍스트 → `xiaohongshu-white`, `soft-pastel`, `rainbow-gradient`,
-     `magazine-bold`
+   - Tech sharing / engineering → `tokyo-night`, `dracula`, `catppuccin-mocha`, `terminal-green`, `blueprint`
+   - Image-card / social post → `xiaohongshu-white`, `soft-pastel`, `rainbow-gradient`, `magazine-bold`
    - Academic / report → `academic-paper`, `editorial-serif`, `minimal-white`
-   - Edgy / cyber / launch → `cyberpunk-neon`, `vaporwave`, `y2k-chrome`,
-     `neo-brutalism`
-3. **Starting point.** One of the 14 full-deck templates, or scratch? Point
-   to the closest `templates/full-decks/<name>/` and ask if it fits. If the
-   사용자의 콘텐츠가 명백한 내용을 암시하는 경우(예: "제품 출시를 원합니다" →
-   `product-launch`), propose it confidently instead of asking blindly.
+   - Edgy / cyber / launch → `cyberpunk-neon`, `vaporwave`, `y2k-chrome`, `neo-brutalism`
+3. **Starting point.** 가장 가까운 `templates/full-decks/<name>/` 또는 `templates/single-page/` 레이아웃을 제안합니다.
 
-A good opening message looks like:
+좋은 시작 질문 예시:
 
-> 이 PPT는 제가 만들어 드릴 수 있어요! 먼저 다음 세 가지를 확인하세요.
-> 1. 일반 내용/페이지 수/청취자는 누구인가요?
-> 2. 스타일 선호? 다음 3가지 주제 중 하나를 선택하는 것이 좋습니다.`tokyo-night`(기술 공유는 기본적으로 좋아보이네요),`xiaohongshu-white`(샤오홍 서예 스타일),`corporate-clean`(공식 보고서).
-> 3. 제가 만든 것을 사용하시겠습니까? `tech-sharing` 전체 데크 템플릿 기반?
-
-Only after those are clear, scaffold the deck and start writing.
+> 이 PPT를 만들어드릴 수 있어요. 먼저 세 가지만 확인할게요.
+> 1. 대략적인 내용, 페이지 수, 청중은 누구인가요?
+> 2. 선호하는 스타일이 있나요? 없다면 `tokyo-night`, `corporate-clean`, `soft-pastel` 중에서 추천드릴게요.
+> 3. 기존 full-deck 템플릿을 기반으로 시작해도 괜찮을까요?
 
 ## Quick start
 
@@ -151,7 +121,7 @@ Only after those are clear, scaffold the deck and start writing.
 See [references/authoring-guide.md](references/authoring-guide.md) for a
 step-by-step walkthrough: file structure, naming, how to transform an outline
 into a deck, how to choose layouts and themes per audience, how to do a
-Chinese + English deck, and how to export.
+Korean + English deck, and how to export.
 
 ## Catalogs (load when needed)
 

@@ -1,6 +1,6 @@
 # 발표자 모드 공개 · 발표자 모드 템플릿
 
-축어적 초안과의 기술 공유를 위해 특별히 설계된 전체 데크 템플릿입니다. 핵심 판매 포인트는 실제로 사용할 수 있는 **자기 카드 스피커 보기**입니다. 현재 페이지 iframe 미리보기 + 다음 페이지 iframe 미리보기 + 큰 글꼴 축어 초안 + 타이머, 카드 4개를 마음대로 드래그/확대할 수 있으며 모두 통합되어 있습니다. `runtime.js` 여기서는 종속성이 없습니다.
+발표 원고가 필요한 기술 공유를 위해 설계된 full-deck 템플릿입니다. 핵심은 실제 발표에서 바로 쓸 수 있는 **자석형 카드 발표자 보기**입니다. 현재 페이지 iframe 미리보기, 다음 페이지 iframe 미리보기, 큰 글꼴 발표 원고, 타이머 카드가 포함되어 있고 각 카드는 드래그/확대할 수 있습니다. 기능은 `runtime.js`에 통합되어 있어 별도 의존성이 없습니다.
 
 ## 사용 시나리오
 
@@ -34,7 +34,7 @@ open examples/my-talk/index.html
 템플릿은 연설 시나리오에 적합한 5가지 테마로 사전 설정되어 있습니다. `<html data-themes="...">` 속성에서:
 
 ```html
-<html lang="zh-CN" data-themes="tokyo-night,dracula,catppuccin-mocha,nord,corporate-clean">
+<html lang="ko" data-themes="tokyo-night,dracula,catppuccin-mocha,nord,corporate-clean">
 ```
 
 언론 `T` 사이클 전환. 무엇이든 변경할 수 있습니다 `assets/themes/*.css` 내부 테마입니다.
@@ -50,9 +50,9 @@ open examples/my-talk/index.html
 예:
 ```html
 <aside class="notes">
-  <p>큰한글한글,한글한글한글큰한글한글한개 <strong>한글더한글한글한글의한글테마</strong> - ...</p>
-  <p>한글한글한글한개청중한글:<em>만들기 PPT 한글발표 PPT 는한글파일일</em>.</p>
-  <p>직접다음한글한글보임사용 3 개예시한글한글한글이개청중한글...</p>
+  <p>큰,큰한개 <strong>더의테마</strong> - ...</p>
+  <p>한개청중:<em>만들기 PPT 발표 PPT 는파일일</em>.</p>
+  <p>이제 세 가지 예시로 이 관점을 보여드리겠습니다...</p>
 </aside>
 ```
 
@@ -66,8 +66,8 @@ open examples/my-talk/index.html
 
 ```
 presenter-mode-reveal/
-├── index.html       # 6 장프롬프트예시 slide,각페이지한글내용완료완성발표원고원고
-├── style.css        # scoped .tpl-presenter-mode-reveal 한글한글
+├── index.html       # 6장 예시 slide, 각 페이지에 완성된 발표 원고 포함
+├── style.css        # scoped .tpl-presenter-mode-reveal
 └── README.md        # 본한국어파일
 ```
 

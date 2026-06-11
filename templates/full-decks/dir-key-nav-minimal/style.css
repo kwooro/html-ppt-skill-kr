@@ -1,6 +1,6 @@
 /* dir-key-nav-minimal — 미니멀한 방향 키 · 8가지 유형의 단일 배경 전환 */
 .tpl-dir-key-nav-minimal{
-  --dk-font:'Inter','Noto Sans SC','PingFang SC',-apple-system,sans-serif;
+  --dk-font:'Inter','Noto Sans KR','PingFang SC',-apple-system,sans-serif;
   --dk-mono:'JetBrains Mono',monospace;
   background:#000;
   color:#fff;

@@ -8,7 +8,7 @@
 
 **Author:** lewis &lt;sudolewis@gmail.com&gt;
 **License:** MIT
-**중국어 문서:** [README.zh-CN.md](README.zh-CN.md)
+**한국어 문서:** [README.ko.md](README.ko.md)
 
 ![html-ppt — cover with live previews](docs/readme/hero.gif)
 
@@ -47,7 +47,7 @@ word speaker scripts on every slide.
 ## Install (one command)
 
 ```bash
-npx skills add https://github.com/lewislulu/html-ppt-skill
+npx skills add https://github.com/kwooro/html-ppt-skill-kr
 ```
 
 That registers the skill with your agent runtime. After install, any agent
@@ -227,7 +227,7 @@ html-ppt-skill/
   and chart.js (optional).
 - **Senior-designer defaults.** Opinionated type scale, spacing rhythm,
   gradients and card treatments — no "Corporate PowerPoint 2006" vibes.
-- **Chinese + English first-class.** Noto Sans SC / Noto Serif SC pre-imported.
+- **Korean + English first-class.** Noto Sans KR / Noto Serif KR pre-imported.
 
 ## License
 

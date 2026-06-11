@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rust 비동기 런타임 내부 · 기술 공유</title>
@@ -12,13 +12,13 @@
 <div class="deck">
 
   <!-- 1. 표지 -->
-  <section class="슬라이드" data-title="표지">
+  <section class="slide" data-title="표지">
     <p class="kicker">기술 공유 / 2026-04-15</p>
-    <h1 class="h1 anim-fade-up" data-anim="fade-up">Rust 비동기 런타임<br><span style="Background:var(--grad);-webkit-Background-clip:text;Background-clip:text;color:transparent"></span>에는 정확히 무엇이 예약되어 있나요?</h1>
+    <h1 class="h1 anim-fade-up" data-anim="fade-up">Rust 비동기 런타임<br><span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">스케줄러는 무엇을 하는가?</span></h1>
     <p class="lede mt-m"><span class="mono">Future::poll</span>부터 tokio의 작업 훔치기까지, 한 번에 명확하게 설명하겠습니다. </p>
     <div class="speaker"><div class="av"></div><div><b>@lewis</b><span>플랫폼 인프라 · 45분 + Q&amp;A</span></div></div>
     <div class="deck-footer"><span class="mono">#async #rust #tokio</span><span class="slide-number" data-current="1" data-total="8"></span></div>
-  </섹션>
+  </section>
 
   <!-- 2. 의제 -->
   <section class="slide" data-title="Agenda">
@@ -34,7 +34,7 @@
   </section>
 
   <!-- 3. 맥락 -->
-  <섹션 클래스="슬라이드" data-title="컨텍스트">
+  <section class="slide" data-title="컨텍스트">
     <p class="kicker">//컨텍스트</p>
     <h2 class="h2">문제: 하나의 스레드와 하나의 연결<br>은 100,000개의 동시성을 지원할 수 없습니다. </h2>
     <div class="grid g3 mt-l">
@@ -42,7 +42,7 @@
       <div class="card card-accent"><h4>이벤트 루프(C)</h4><p class="dim">epoll/kqueue + 콜백 지옥. 빠르지만 쓰기가 힘들고 버그가 발생하기 쉽습니다. </p><span class="tag mt-s">😩 콜백 지옥</span></div>
       <div class="card card-accent"><h4>Async/await</h4><p class="dim">상태 머신으로 컴파일된 동기 코드처럼 보입니다. 하나의 스레드가 수천 개의 작업을 실행합니다. </p><span class="tag mt-s">✅ Rust가 이것을 선택합니다</span></div>
     </div>
-  </섹션>
+  </section>
 
   <!-- 4. 심층 분석 1 -->
   <section class="slide" data-title="Deep Dive 1">
@@ -78,14 +78,14 @@
     <div class="grid g2 mt-l" style="align-items:start">
       <div>
         <p class="lede">멀티 스레드 런타임 = N 작업자, 각 작업자는 자체 로컬 대기열을 갖습니다. 유휴 작업자는 다른 사람의 대기열에서 작업을 "훔칩니다". </p>
-        <div 클래스="스택 mt-m">
+        <div class="stack mt-m">
           <div class="tag">✦ 로컬 대기열 · 256개 슬롯</div>
           <div class="tag">✦ 전역 주입 큐</div>
           <div class="tag">✦ 작업 훔치기 @ 50% 훔치기 비율</div>
           <div class="tag">✦ 캐시 지역성을 위한 LIFO 슬롯</div>
         </div>
       </div>
-      <div 클래스="카드" 스타일="패딩:32px">
+      <div class="card" style="padding:32px">
         <h4 class="mono" style="color:var(--accent-2)">스케줄러 틱 루프</h4>
         <div class="stack mt-m" style="font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.9;color:var(--text-2)">
           <div><span style="color:var(--accent)">1.</span> LIFO 슬롯에서 팝</div>
@@ -96,7 +96,7 @@
         </div>
       </div>
     </div>
-  </섹션>
+  </section>
 
   <!-- 6. 코드 예시 -->
   <section class="slide" data-title="Code">
@@ -136,7 +136,7 @@
       <div class="card card-accent"><h4>3 · 비동기식으로 차단하지 마세요</h4><p class="dim"><span class="mono">std::fs::read</span> 한 줄로 전체 작업자가 중단될 수 있습니다. <span class="mono">spawn_blocking</span>을 사용하세요. </p></div>
     </div>
     <p class="lede mt-l">확장 읽기: <span class="mono">tokio.rs/blog/2019-10-scheduler</span> · <span class="mono">rust-lang.github.io/async-book</span></p>
-  </섹션>
+  </section>
 
   <!-- 8. Q&A -->
   <section class="slide center tc" data-title="Q and A">

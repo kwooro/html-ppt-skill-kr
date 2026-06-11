@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,11 +12,11 @@
 <div class="deck">
 
   <!-- 1. 표지 -->
-  <section class="슬라이드가 활성화되었습니다">
+  <section class="slide is-active">
     <div class="gd-ambient"><div class="gd-orb gd-orb-1"></div><div class="gd-orb gd-orb-2"></div><div class="gd-orb gd-orb-3"></div></div>
     <!-- 실시간 힘 방향 그래프 bg -->
     <svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:100%;height:100%;opacity:.38;z-index:1" xmlns="http://www.w3.org/2000/svg">
-      <g 스트로크="#7eb8da" 스트로크-폭="1" 스트로크-불투명=".5" 채우기="없음">
+      <g stroke="#7eb8da" stroke-width="1" stroke-opacity=".5" fill="none">
         <line x1="300" y1="200" x2="520" y2="340"/>
         <line x1="520" y1="340" x2="780" y2="260"/>
         <line x1="780" y1="260" x2="1040" y2="420"/>
@@ -45,13 +45,13 @@
       </g>
     </svg>
     <div class="gd-snum">01/08</div>
-    <div 스타일="margin-top:auto">
+    <div style="margin-top:auto">
       <p class="gd-eyebrow">기술 공유 · 순수한 정보</p>
       <h1 class="gd-h1" style="font-size:88px"><span class="gd-rainbow">Graphify를 사용하여<br> 단계별로 개인 지식 그래프 구축</span></h1>
       <p class="gd-lede" style="margin-top:20px">한 줄 명령 · 완전한 다중 모드 · 정직한 감사 - <span class="gd-accent">모든 폴더를 탐색 가능한 지식 네트워크로 전환하세요. </span></p>
       <p class="gd-eyebrow" style="margin-top:26px">↑ 배경은 Graphify에서 생성된 실제 지식 그래프입니다</p>
     </div>
-  </섹션>
+  </section>
 
   <!-- 2. 섹션 구분선 -->
   <section class="slide">
@@ -65,19 +65,19 @@
   </section>
 
   <!-- 3. 콘텐츠 — 플러그인 그리드 -->
-  <섹션 클래스="슬라이드">
+  <section class="slide">
     <div class="gd-ambient"><div class="gd-orb gd-orb-2"></div><div class="gd-orb gd-orb-3"></div></div>
     <div class="gd-snum">03/08</div>
     <p class="gd-eyebrow">특징 지도</p>
     <h2 class="gd-h2">하나의 도구, <span class="gd-grad">네 가지</span></h2>
-    <div 클래스="gd-grid-4">
+    <div class="gd-grid-4">
       <div class="gd-glass gd-glass-warm"><div style="font-size:30px">📂</div><h4 style="margin:10px 0 6px">폴더 수집</h4><p class="gd-dim" style="font-size:13px;line-height:1.55">재귀적으로 모든 경로 스캔, md / pdf / code / Pictures 지원</p></div>
       <div class="gd-glass gd-glass-blue"><div style="font-size:30px">🧠</div><h4 style="margin:10px 0 6px">엔티티 추출</h4><p class="gd-dim" style="font-size:13px;line-height:1.55">LLM을 사용하여 개념, 캐릭터, 이벤트 및 관계 추출</p></div>
       <div class="gd-glass gd-glass-green"><div style="font-size:30px">🕸️</div><h4 style="margin:10px 0 6px">강도 그래프</h4><p class="gd-dim" style="font-size:13px;line-height:1.55">D3 강제 안내, 원본 텍스트로 이동하려면 클릭하세요</p></div>
       <div class="gd-glass"><div style="font-size:30px">🔍</div><h4 style="margin:10px 0 6px">감사 추적</h4><p class="gd-dim" style="font-size:13px;line-height:1.55">각 에지는 소스 범위까지 역추적 가능</p></div>
     </div>
     <div class="gd-glass gd-glass-warm" style="margin-top:24px"><p style="font-size:18px;line-height:1.6">"또 다른 RAG"가 아닙니다. <span class="gd-accent">정보가 한눈에 어떤 모습인지 알 수 있도록 검색 결과를 그려보세요</span>. </p></div>
-  </섹션>
+  </section>
 
   <!-- 4. 코드 -->
   <section class="slide">
@@ -101,7 +101,7 @@
   </section>
 
   <!-- 5. 차트 — 경주 다이어그램 -->
-  <섹션 클래스="슬라이드">
+  <section class="slide">
     <div class="gd-ambient"><div class="gd-orb gd-orb-3"></div></div>
     <div class="gd-snum">05/08</div>
     <p class="gd-eyebrow">효율성 경쟁</p>
@@ -109,14 +109,14 @@
     <div style="max-width:900px;margin-top:30px">
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
         <div style="width:110px;text-align:right;font-weight:700;color:var(--gd-danger)">아니요<br>지식 베이스</div>
-        <div style="flex:1;위치:상대;높이:70px;배경:rgba(224,112,112,.06);border:1px solid rgba(224,112,112,.2);border-radius:16px">
+        <div style="flex:1;position:relative;height:70px;background:rgba(224,112,112,.06);border:1px solid rgba(224,112,112,.2);border-radius:16px">
           <div style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:32px">🛵</div>
           <div style="position:absolute;left:72px;top:50%;transform:translateY(-50%);color:var(--gd-danger);font-size:14px">피드 정보를 반복적으로...정리하고...잊어버리세요...</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:16px">
         <div style="width:110px;text-align:right;font-weight:700;color:var(--gd-green)"><br>지식 기반</div> 보유
-        <div style="flex:1;위치:상대;높이:70px;배경:rgba(126,211,164,.06);border:1px solid rgba(126,211,164,.25);border-radius:16px">
+        <div style="flex:1;position:relative;height:70px;background:rgba(126,211,164,.06);border:1px solid rgba(126,211,164,.25);border-radius:16px">
           <div style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:32px">🏎️</div>
           <div style="position:absolute;right:72px;top:50%;transform:translateY(-50%);color:var(--gd-green);font-size:14px">AI가 스스로 찾아서 → 확인 → 작업!</div>
         </div>
@@ -127,7 +127,7 @@
       <div class="gd-glass gd-glass-green"><div class="gd-big gd-grad">-80%</div><p class="gd-dim" style="margin-top:6px">반복 피드 정보</p></div>
       <div class="gd-glass gd-glass-blue"><div class="gd-big gd-grad">무한대</div><p class="gd-dim" style="margin-top:6px">메모리 지속성</p></div>
     </div>
-  </섹션>
+  </section>
 
   <!-- 6.파이프라인 -->
   <section class="slide">

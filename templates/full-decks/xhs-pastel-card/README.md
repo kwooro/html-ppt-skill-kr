@@ -1,6 +1,6 @@
 # xhs-pastel-card
 
-따뜻한 크림 `#fef8f1` 베이스 + 흐릿한 컬러 얼룩 + 플레이페어 이탤릭 세리프 큰 레터링 + 풀 컬러 마카롱 카드(복숭아/민트/데이/라일락/레몬/로즈). 에서 추출한 공통점 `20260412-obsidian-skills/html/xhs-obsidian-skills.html` 의 `soft-purple/pink/blue/green/orange/teal` 부드러운 컬러의 카드 시스템과 `20260409 v2-흰하단버전` 캡슐 칩 상단 바.
+따뜻한 크림 `#fef8f1` 베이스 + 흐릿한 컬러 얼룩 + 플레이페어 이탤릭 세리프 큰 레터링 + 풀 컬러 마카롱 카드(복숭아/민트/데이/라일락/레몬/로즈). 에서 추출한 공통점 `20260412-obsidian-skills/html/xhs-obsidian-skills.html` 의 `soft-purple/pink/blue/green/orange/teal` 부드러운 컬러의 카드 시스템과 `20260409 v2-흰 배경버전` 캡슐 칩 상단 바.
 
 **시각적 특성:** 배경으로 부드러운 조명 얼룩 3개, 상단 칩+페이지 조합, Playfair 이탤릭체로 악센트 단어(em / rose / mint), 풀 컬러 둥근 모서리 28px 대형 카드, 기울임꼴 Playfair 일련 번호 01-04, 도넛 SVG 이미지, 작은 구분선 + 그라데이션, 제목으로 세리프 텍스트 / 기본 텍스트 혼합 레이아웃으로 산세.
 

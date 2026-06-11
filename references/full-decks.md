@@ -14,9 +14,9 @@ Use these when you want a coherent, opinionated look for an entire deck — not 
 
 ## 1. xhs-white-editorial — 화이트 매거진 스타일
 
-- **Source inspiration:** `20260409 업그레이드업그레이드버전지식한글저장소/샤오홍슈이미지한국어/v2-흰하단버전/slide_01_cover.html` + `20260412-AI테스트테스트한글안전안전/html/xhs-ai-testing-safety-v2.html`
+- **Source inspiration:** `20260409 업그레이드 버전지식베이스/샤오홍슈 이미지 글/v2-흰 배경버전/slide_01_cover.html` + `20260412-AI 테스트와 안전/html/xhs-ai-testing-safety-v2.html`
 - **Key visual traits:** pure-white background, top 10-color rainbow bar, 80-110px display headlines, purple→blue→green→orange→pink gradient text, macaron soft-card set (soft-purple/pink/blue/green/orange), black-on-white `.focus` pills, hero quote box.
-- **When to use:** dual-purpose XHS image + horizontal deck; dense text with strong emphasis; Chinese-first audience.
+- **When to use:** dual-purpose XHS image + horizontal deck; dense text with strong emphasis; Korean-first audience.
 - **Path:** `templates/full-decks/xhs-white-editorial/index.html`
 
 ## 2. graphify-dark-graph — 어두운 지식 그래프
@@ -28,7 +28,7 @@ Use these when you want a coherent, opinionated look for an entire deck — not 
 
 ## 3. 지식-아치-청사진 — 크림 청사진 아키텍처
 
-- **Source inspiration:** `20260405-Karpathy-지식한글저장소/20260405 아키텍처빌드이미지v2.html`
+- **Source inspiration:** `20260405-Karpathy-지식베이스/20260405 아키텍처 다이어그램v2.html`
 - **Key visual traits:** cream paper `#F0EAE0` base, single rust accent `#B5392A`, 48px blueprint grid mask, hard 2px black border cards, pipeline step-boxes with one hero raised, right-side rust insight callout, Playfair serif big numbers, SVG dashed feedback-loop arrows. Zero gradients, zero soft shadows.
 - **When to use:** system architecture diagrams, data-flow maps, engineering white-papers; you want a serious, printable, README-friendly feel.
 - **Path:** `templates/full-decks/knowledge-arch-blueprint/index.html`
@@ -49,7 +49,7 @@ Use these when you want a coherent, opinionated look for an entire deck — not 
 
 ## 6. 테스트 안전 경고 — 빨간색 황색 경고
 
-- **Source inspiration:** `20260412-AI테스트테스트한글안전안전/html/xhs-ai-testing-safety-v2.html`
+- **Source inspiration:** `20260412-AI 테스트와 안전/html/xhs-ai-testing-safety-v2.html`
 - **Key visual traits:** top and bottom 45° red-black hazard stripes, red strike-through negation headlines, L1/L2/L3 green/amber/red tier cards, alert-box with circular status dot, policy-yaml code block with red left border and `bad` keyword highlighting, red/green checklist, Q1 incident stacked bar chart.
 - **When to use:** safety / risk / incident post-mortem / red-team / pre-launch AI review / policy-as-code; when the audience needs to feel "this is serious, don't skim".
 - **Path:** `templates/full-decks/testing-safety-alert/index.html`
@@ -63,7 +63,7 @@ Use these when you want a coherent, opinionated look for an entire deck — not 
 
 ## 8. dir-key-nav-minimal — 8색 미니멀 방향 키
 
-- **Source inspiration:** `20260405-Karpathy-지식한글저장소/20260405 발표프롬프트한글한글카드【한글양방향키버전】.html`
+- **Source inspiration:** `20260405-Karpathy-지식베이스/20260405 데모 슬라이드【방향키 버전】.html`
 - **Key visual traits:** 8 slides each on its own mono background (indigo / cream / crimson / emerald / slate / violet / white / charcoal), each with its own accent color, 160px display headline + 4px stubby accent line divider, arrow `→` prefixed Mono list, bottom-left `← →` kbd hint plus bottom-right page label, huge breathing negative space.
 - **When to use:** keynote-style minimalist talk where you have something to say and not much to show; one idea per slide; talks / launches / public presentations.
 - **Path:** `templates/full-decks/dir-key-nav-minimal/index.html`

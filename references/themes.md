@@ -68,7 +68,7 @@ All themes define the same variables: `--bg`, `--bg-soft`, `--surface`,
 | `corporate-clean` | 순백색 + 네이비색 악센트 + 인터 + 보수적인 테두리. | 이사회 보고서, B2B 영업, 금융 및 보험 |
 | `pitch-deck-vc` | YC 윈드 화이트 베이스 + 파란색과 보라색 그라데이션 액센트 + 넓은 공백. | 파이낸싱 로드쇼, 시드 라운드, VC 미팅 |
 | `academic-paper` | 종이 흰색 + 세리프 텍스트 + 검정 잉크 + 파란색 링크. | 학술보고서, 연구공유, 컨퍼런스 논문 |
-| `japanese-minimal` | 아이보리 + 주홍색 액센트 + 멋진 여백 + 노토 세리프. | 브랜드 업그레이드, 장인 이야기, 선(한글) 서사 |
+| `japanese-minimal` | 아이보리 + 주홍색 액센트 + 멋진 여백 + 노토 세리프. | 브랜드 업그레이드, 장인 이야기, 선() 서사 |
 | `engineering-whiteprint` | 흰색 배경 + 그래프 용지 그리드 + 남색 잉크 선 + 고정 폭 글꼴. | 시스템 설계, API 문서, 아키텍처 백서 |
 
 ### Bold & editorial

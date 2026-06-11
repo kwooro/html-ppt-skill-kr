@@ -9,7 +9,7 @@ Before touching files, clarify:
 
 1. **Audience** — engineers? designers? executives? consumers?
 2. **Length** — 5 min lightning? 20 min share? 45 min talk?
-3. **Language** — Chinese, English, bilingual? (Noto Sans SC is preloaded.)
+3. **Language** — Korean, English, bilingual? (Noto Sans KR is preloaded.)
 4. **형식** — 화면 라이브, PDF 내보내기, Xiaohongshu 사진 및 텍스트?
 5. **Tone** — clinical / playful / editorial / cyber?
 
@@ -78,10 +78,10 @@ Rules of thumb:
 
 Pick **one** accent animation per slide. Everything else should be calm.
 
-## 7. Chinese + English decks
+## 7. Korean + English decks
 
-- Fonts are already imported in `fonts.css` (Noto Sans SC + Noto Serif SC).
-- Use `lang="zh-CN"` on `<html>`.
+- Fonts are already imported in `fonts.css` (Noto Sans KR + Noto Serif KR).
+- Use `lang="ko"` on `<html>`.
 - For bilingual titles, stack lines: `<h1 class="h1">테마제목테마<br><span class="dim">English subtitle</span></h1>`.
 - Keep English subtitles in a lighter weight (300) and dim color to avoid
   visual competition.
