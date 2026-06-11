@@ -40,7 +40,15 @@
   ready(function () {
     const deck = document.querySelector('.deck');
     if (!deck) return;
-    const slides = Array.from(deck.querySelectorAll('.slide'));
+    const editStorageKey = 'html-ppt-edit:' + location.pathname;
+    if (getPreviewIdx() < 0) {
+      try {
+        const savedDeck = localStorage.getItem(editStorageKey);
+        if (savedDeck) deck.innerHTML = savedDeck;
+      } catch(e) {}
+    }
+
+    let slides = Array.from(deck.querySelectorAll('.slide'));
     if (!slides.length) return;
 
     const previewOnlyIdx = getPreviewIdx();
@@ -106,7 +114,7 @@
     }
 
     let idx = 0;
-    const total = slides.length;
+    let total = slides.length;
 
     /* ===== BroadcastChannel for presenter sync ===== */
     const CHANNEL_NAME = 'html-ppt-presenter-' + location.pathname;
@@ -139,6 +147,11 @@
     if (!overview) {
       overview = document.createElement('div');
       overview.className = 'overview';
+      document.body.appendChild(overview);
+    }
+
+    function rebuildOverview() {
+      overview.innerHTML = '';
       slides.forEach((s, i) => {
         const t = document.createElement('div');
         t.className = 'thumb';
@@ -214,8 +227,8 @@
         t.addEventListener('click', () => { go(i); toggleOverview(false); });
         overview.appendChild(t);
       });
-      document.body.appendChild(overview);
     }
+    rebuildOverview();
 
     /* ===== navigation ===== */
     function go(n, fromRemote){
@@ -226,8 +239,10 @@
       });
       idx = n;
       barFill.style.width = ((n+1)/total*100)+'%';
-      const numEl = document.querySelector('.slide-number');
-      if (numEl) { numEl.setAttribute('data-current', n+1); numEl.setAttribute('data-total', total); }
+      document.querySelectorAll('.slide-number').forEach(numEl => {
+        numEl.setAttribute('data-current', n+1);
+        numEl.setAttribute('data-total', total);
+      });
 
       // notes (bottom overlay)
       const note = slides[n].querySelector('.notes, aside.notes, .speaker-notes');
@@ -300,6 +315,172 @@
       }
     }
 
+    /* ===== inline editing ===== */
+    const editTextSelector = 'h1,h2,h3,h4,h5,h6,p,li,td,th,figcaption,blockquote,pre,code,span:not(.slide-number),small,strong,em,a';
+    let editMode = false;
+    let editToolbar = null;
+    let saveTimer = null;
+
+    function injectEditStyles() {
+      if (document.getElementById('html-ppt-edit-styles')) return;
+      const style = document.createElement('style');
+      style.id = 'html-ppt-edit-styles';
+      style.textContent = `
+        .edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+        .edit-toggle{position:fixed;top:14px;left:14px;width:42px;height:42px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(15,18,28,.78);color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.22);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:10001;cursor:pointer}
+        .edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+        .edit-toolbar{position:fixed;top:14px;left:66px;display:flex;gap:6px;align-items:center;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(15,18,28,.84);box-shadow:0 12px 32px rgba(0,0,0,.24);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:10001}
+        .edit-toolbar.open{opacity:1;pointer-events:auto}
+        .edit-toolbar button{height:30px;border:0;border-radius:7px;padding:0 10px;background:rgba(255,255,255,.1);color:#fff;font:600 12px var(--font-sans);cursor:pointer}
+        .edit-toolbar button:hover{background:rgba(255,255,255,.18)}
+        .edit-toolbar .danger:hover{background:rgba(224,68,90,.82)}
+        body.editing .slide.is-active [contenteditable="true"]{outline:1px dashed color-mix(in srgb,var(--accent) 72%,transparent);outline-offset:3px;border-radius:4px;cursor:text}
+        body.editing .slide.is-active [contenteditable="true"]:focus{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+      `;
+      document.head.appendChild(style);
+    }
+
+    function isEditingText(e) {
+      return e.target && e.target.closest && e.target.closest('[contenteditable="true"], input, textarea, select');
+    }
+
+    function editableNodes() {
+      return slides.flatMap(slide => Array.from(slide.querySelectorAll(editTextSelector))).filter(el => {
+        return el.children.length === 0 || ['A','STRONG','EM','SPAN','CODE','SMALL'].includes(el.tagName);
+      });
+    }
+
+    function cleanDeckHtml() {
+      const clone = deck.cloneNode(true);
+      clone.querySelectorAll('[contenteditable], [spellcheck]').forEach(el => {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      });
+      clone.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('is-active', 'is-prev');
+      });
+      return clone.innerHTML;
+    }
+
+    function saveEdits() {
+      try {
+        localStorage.setItem(editStorageKey, cleanDeckHtml());
+      } catch(e) {}
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveEdits, 250);
+    }
+
+    function setEditMode(force) {
+      editMode = force !== undefined ? force : !editMode;
+      document.body.classList.toggle('editing', editMode);
+      if (editToggle) editToggle.classList.toggle('active', editMode);
+      if (editToolbar) editToolbar.classList.toggle('open', editMode);
+      editableNodes().forEach(el => {
+        el.toggleAttribute('contenteditable', editMode);
+        if (editMode) el.setAttribute('spellcheck', 'true');
+        else el.removeAttribute('spellcheck');
+      });
+      if (!editMode) saveEdits();
+    }
+
+    function refreshSlides(nextIdx) {
+      slides = Array.from(deck.querySelectorAll('.slide'));
+      total = slides.length;
+      rebuildOverview();
+      go(Math.max(0, Math.min(total - 1, nextIdx === undefined ? idx : nextIdx)));
+      if (editMode) setEditMode(true);
+      saveEdits();
+    }
+
+    function addSlide() {
+      const source = slides[idx];
+      const slide = source.cloneNode(true);
+      slide.classList.remove('is-active', 'is-prev');
+      slide.setAttribute('data-title', 'New Slide');
+      slide.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      const title = slide.querySelector('h1,h2,h3');
+      if (title) title.textContent = '새 슬라이드';
+      const note = slide.querySelector('.notes, aside.notes, .speaker-notes');
+      if (note) note.innerHTML = '';
+      source.after(slide);
+      refreshSlides(idx + 1);
+    }
+
+    function deleteSlide() {
+      if (total <= 1) return;
+      slides[idx].remove();
+      refreshSlides(Math.min(idx, total - 2));
+    }
+
+    function downloadEditedHtml() {
+      saveEdits();
+      const doc = document.documentElement.cloneNode(true);
+      const clonedDeck = doc.querySelector('.deck');
+      if (clonedDeck) clonedDeck.innerHTML = cleanDeckHtml();
+      doc.querySelectorAll('#html-ppt-edit-styles, .progress-bar, .notes-overlay, .overview, .edit-hotzone, .edit-toggle, .edit-toolbar').forEach(el => el.remove());
+      doc.querySelectorAll('[contenteditable], [spellcheck]').forEach(el => {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      });
+      const html = '<!DOCTYPE html>\n' + doc.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (document.title || 'deck').replace(/[^\w가-힣.-]+/g, '-').replace(/^-|-$/g, '') + '.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    injectEditStyles();
+    const hotzone = document.createElement('div');
+    hotzone.className = 'edit-hotzone';
+    document.body.appendChild(hotzone);
+
+    const editToggle = document.createElement('button');
+    editToggle.className = 'edit-toggle';
+    editToggle.type = 'button';
+    editToggle.title = 'Edit mode (E)';
+    editToggle.setAttribute('aria-label', 'Edit mode');
+    editToggle.textContent = 'Edit';
+    document.body.appendChild(editToggle);
+
+    editToolbar = document.createElement('div');
+    editToolbar.className = 'edit-toolbar';
+    editToolbar.innerHTML = '<button type="button" data-act="add">Add</button><button type="button" class="danger" data-act="delete">Delete</button><button type="button" data-act="save">Save</button><button type="button" data-act="download">Download</button>';
+    document.body.appendChild(editToolbar);
+
+    let editHideTimer = null;
+    function showEditToggle() {
+      clearTimeout(editHideTimer);
+      editToggle.classList.add('show');
+    }
+    function hideEditToggleSoon() {
+      editHideTimer = setTimeout(() => {
+        if (!editMode) editToggle.classList.remove('show');
+      }, 400);
+    }
+    hotzone.addEventListener('mouseenter', showEditToggle);
+    hotzone.addEventListener('mouseleave', hideEditToggleSoon);
+    hotzone.addEventListener('click', () => setEditMode());
+    editToggle.addEventListener('mouseenter', showEditToggle);
+    editToggle.addEventListener('mouseleave', hideEditToggleSoon);
+    editToggle.addEventListener('click', () => setEditMode());
+    editToolbar.addEventListener('click', e => {
+      const button = e.target.closest('button[data-act]');
+      if (!button) return;
+      const act = button.getAttribute('data-act');
+      if (act === 'add') addSlide();
+      else if (act === 'delete') deleteSlide();
+      else if (act === 'save') saveEdits();
+      else if (act === 'download') downloadEditedHtml();
+    });
+    deck.addEventListener('input', () => { if (editMode) scheduleSave(); });
+
     /* ========== PRESENTER MODE — Magnetic-card popup window ========== */
     /* Opens a new window with 4 draggable, resizable cards:
      *   CURRENT  — iframe(?preview=N)   pixel-perfect preview of current slide
@@ -353,7 +534,7 @@
 
       // Build the document as a single template string for clarity
       return `<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <title>Presenter View</title>
@@ -366,7 +547,7 @@
       radial-gradient(circle at 20% 30%, rgba(88,166,255,.04), transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(188,140,255,.04), transparent 50%);
     color: #e6edf3;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
   }
   /* Stage: positioned area where cards live */
   #stage { position: absolute; inset: 0; overflow: hidden; }
@@ -429,7 +610,7 @@
     overflow-y: auto;
     font-size: 18px; line-height: 1.75;
     color: #d0d7de;
-    font-family: "Noto Sans SC", -apple-system, sans-serif;
+    font-family: "Noto Sans KR", -apple-system, sans-serif;
   }
   .pcard-notes .pcard-body p { margin: 0 0 .7em 0; }
   .pcard-notes .pcard-body strong { color: #f0883e; }
@@ -932,6 +1113,17 @@
     }
 
     document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        saveEdits();
+        e.preventDefault();
+        return;
+      }
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'e' && !isEditingText(e)) {
+        setEditMode();
+        e.preventDefault();
+        return;
+      }
+      if (isEditingText(e)) return;
       if (e.metaKey||e.ctrlKey||e.altKey) return;
       switch (e.key) {
         case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(idx+1); e.preventDefault(); break;

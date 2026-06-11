@@ -176,6 +176,7 @@ R                               reset timer (in presenter window)
 O                               slide overview grid
 T                               cycle themes (syncs to presenter)
 A                               cycle a demo animation on current slide
+E                               edit mode; toolbar supports Add, Delete, Save, Download
 #/N (URL)                       deep-link to slide N
 ?preview=N (URL)                preview-only mode (single slide, no chrome)
 ```
